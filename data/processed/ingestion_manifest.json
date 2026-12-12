@@ -1,0 +1,103 @@
+{
+    "version": 1,
+    "documents": {
+        "Deep_Learning/DL4NLP-2025.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Deep_Learning\\DL4NLP-2025.pdf",
+            "sha256": "0a8abb9e8b8c6000bddadfd29c4b8e5bd95acb76aa58e7689c5625d5e3bfb0b3",
+            "size": 2510049,
+            "last_modified": 1767128382.7592213,
+            "chunk_count": 81
+        },
+        "Deep_Learning/ReseauNeurones19.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Deep_Learning\\ReseauNeurones19.pdf",
+            "sha256": "e5b653a9d3cbe2831d32059393a0653a87fc07e9ea0cf2c7132cc2beadc8d4d1",
+            "size": 19345706,
+            "last_modified": 1792502543.2209404,
+            "chunk_count": 34
+        },
+        "Machine_Learning/Boosting_Slides.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\Boosting_Slides.pdf",
+            "sha256": "c3e57fbdcdc091a3b4d242710fa6120a51b5f199c670c325c6608f475965a790",
+            "size": 289264,
+            "last_modified": 1794064907.935482,
+            "chunk_count": 18
+        },
+        "Machine_Learning/Classification.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\Classification.pdf",
+            "sha256": "8bea7f9657e126d491fa47f086e8566a2fda68eb2a15606eadf81e07466e67dd",
+            "size": 571900,
+            "last_modified": 1794064874.950721,
+            "chunk_count": 15
+        },
+        "Machine_Learning/decision-trees.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\decision-trees.pdf",
+            "sha256": "b8784f70b15aac21b85a33b8c0010d8da706208308c526134691b20e5a5d668d",
+            "size": 1006420,
+            "last_modified": 1794064891.644873,
+            "chunk_count": 9
+        },
+        "Machine_Learning/FeatureEngineering.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\FeatureEngineering.pdf",
+            "sha256": "247511d35b9e40226668a899071fb17679f4690b772d8080cff9db6daf26489b",
+            "size": 424329,
+            "last_modified": 1794064778.254185,
+            "chunk_count": 8
+        },
+        "Machine_Learning/hierarchicalClustering.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\hierarchicalClustering.pdf",
+            "sha256": "820d344008480585bac2073a0d0fc6333246deedc73149276a33274fe53549b4",
+            "size": 4820367,
+            "last_modified": 1794064949.7969928,
+            "chunk_count": 13
+        },
+        "Machine_Learning/ISOMAP.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\ISOMAP.pdf",
+            "sha256": "23e6385c1fb0424c85564ba533407272980fc97e7accd66bd9e97bff07279005",
+            "size": 22859062,
+            "last_modified": 1794064964.8074195,
+            "chunk_count": 12
+        },
+        "Machine_Learning/Multiclass_slides.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\Multiclass_slides.pdf",
+            "sha256": "edc3b0271fab7600839abad902acc63a3174a8e3c0fabe5d063d7b19f512e235",
+            "size": 382517,
+            "last_modified": 1794064922.7014863,
+            "chunk_count": 8
+        },
+        "Machine_Learning/nonparametric.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\nonparametric.pdf",
+            "sha256": "89e095e98bd19b3c2a6414c2467d581c6466d36e0bcb6adf162bb17b340fd232",
+            "size": 1790327,
+            "last_modified": 1794064855.8898087,
+            "chunk_count": 11
+        },
+        "Machine_Learning/PCA.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\PCA.pdf",
+            "sha256": "08025f0fae34827d420ddf71e721d99a36a625dde1c3f39fdaba8ce2c3d24fef",
+            "size": 2860958,
+            "last_modified": 1794064936.1693347,
+            "chunk_count": 13
+        },
+        "Machine_Learning/Regression-probabilistic.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\Regression-probabilistic.pdf",
+            "sha256": "3d1c5b27b439be4508afc9ed71a3e1628f598b269213d6f477eea92c09619e61",
+            "size": 1345317,
+            "last_modified": 1794064712.667255,
+            "chunk_count": 6
+        },
+        "Machine_Learning/Regression.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\Regression.pdf",
+            "sha256": "3a5f0b31f1e65ad4f09989efeff619fc4d1cd4ec5c89e4c5136662f5ff1b3ed5",
+            "size": 3614089,
+            "last_modified": 1793810128.1871734,
+            "chunk_count": 11
+        },
+        "Machine_Learning/Regularization.pdf": {
+            "source": "C:\\Users\\lenovo\\My-LLM-Twin\\data\\raw\\courses\\Machine_Learning\\Regularization.pdf",
+            "sha256": "756eae8e2e419fa9d3df8873bfa29cd699a82e342f3532b0dc1d62db197302dc",
+            "size": 411601,
+            "last_modified": 1794064740.7597673,
+            "chunk_count": 5
+        }
+    }
+}
