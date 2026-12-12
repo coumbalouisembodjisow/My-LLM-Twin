@@ -39,7 +39,7 @@ def delete_obsolete_chunks(vector_store, source, keep_ids=None):
         print(f"{len(ids_to_delete)} anciens chunks supprimés.")
 
 
-def multi_pdf_ingestion(courses_dir, collection_name="all_courses", distance_metric="l2"):
+def multi_pdf_ingestion(courses_dir, collection_name="courses_e5", distance_metric="cosine"):
 
     courses_dir = Path(courses_dir).resolve()
 

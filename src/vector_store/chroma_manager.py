@@ -3,27 +3,37 @@ from langchain_huggingface import HuggingFaceEmbeddings
 import hashlib
 
 
-def initialize_vector_store(  collection_name="all_courses", distance_metric="l2"):
-    model_name= "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-    model_kwargs = {"device": "cpu"}
-    encode_kwargs = {"normalize_embeddings": False}
-    hf = HuggingFaceEmbeddings(
-        model_name=model_name,
-        model_kwargs=model_kwargs,
-        encode_kwargs=encode_kwargs,
-    )
-    vector_store = Chroma(
-    collection_name= collection_name,
-    embedding_function=hf,
-    collection_configuration={
-    "hnsw": {
-        "space": distance_metric
-    }
-                            },
-    persist_directory="./vector_store/chroma_db"
-    )
-    return vector_store
+class E5Embeddings(HuggingFaceEmbeddings):
+    """Ajoute les préfixes exigés par le modèle e5."""
 
+    def embed_documents(self, texts):
+        return super().embed_documents([f"passage: {t}" for t in texts])
+
+    def embed_query(self, text):
+        return super().embed_query(f"query: {text}")
+
+
+_embeddings = None
+
+def get_embeddings():
+    """Charge le modèle une seule fois."""
+    global _embeddings
+    if _embeddings is None:
+        _embeddings = E5Embeddings(
+            model_name="intfloat/multilingual-e5-base",
+            model_kwargs={"device": "cpu"},
+            encode_kwargs={"normalize_embeddings": True},
+        )
+    return _embeddings
+
+
+def initialize_vector_store(collection_name="courses_e5", distance_metric="cosine"):
+    return Chroma(
+        collection_name=collection_name,
+        embedding_function=get_embeddings(),
+        collection_configuration={"hnsw": {"space": distance_metric}},
+        persist_directory="./vector_store/chroma_db",
+    )
 
 def generate_chunk_id(chunk):
     to_hash=chunk.page_content + " " + chunk.metadata["source"] + " " + str(chunk.metadata["page"])
