@@ -7,12 +7,22 @@ def translate_query(question, model="qwen2.5:7b"):
     ]
     return generate(messages, model=model).strip()
 
-def retriever(vector_store, query, k=4, fetch_k=10):
+def retriever(vector_store, query, k=6, fetch_k=12):
     english = translate_query(query)
     best = {}
-    for q in (query, english):                     # on cherche avec les deux versions
-        for doc, score in vector_store.similarity_search_with_score(q, k=fetch_k):
-            key = (doc.metadata["source"], doc.metadata["page"], hash(doc.page_content))
-            if key not in best or score < best[key][1]:
-                best[key] = (doc, score)
+
+    # 1. Recherche dans la langue d'origine (prioritaire)
+    for doc, score in vector_store.similarity_search_with_score(query, k=fetch_k):
+        key = hash(doc.page_content)
+        if key not in best or score < best[key][1]:
+            best[key] = (doc, score)
+
+    # 2. Recherche en anglais avec légère pénalité (+0.02) pour éviter qu'un cours EN
+    #    n'écrase un cours FR de pertinence équivalente
+    for doc, score in vector_store.similarity_search_with_score(english, k=fetch_k):
+        key = hash(doc.page_content)
+        adjusted_score = score + 0.02
+        if key not in best or adjusted_score < best[key][1]:
+            best[key] = (doc, adjusted_score)
+
     return sorted(best.values(), key=lambda x: x[1])[:k]
