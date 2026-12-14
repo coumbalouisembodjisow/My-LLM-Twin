@@ -27,5 +27,7 @@ def text_chunker(cleaned_docs):
     chunks = splitter.split_documents(grouped)
     for c in chunks:
         course = Path(c.metadata["source"]).stem
+        if not c.page_content.startswith(f"Course: {course}"):
+            c.page_content = f"Course: {course}\n\n{c.page_content}"
         c.page_content = f"Course: {course}\n\n{c.page_content}"
     return chunks

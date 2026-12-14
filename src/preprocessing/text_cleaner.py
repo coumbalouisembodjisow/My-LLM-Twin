@@ -5,7 +5,9 @@ def clean_text(docs):
     cleaned = []
     for d in docs:
         text = d.page_content
-
+        # 1. Supprimer les blocs Base64 LaTeXiT embarqués dans certains PDFs Mac
+        text = re.sub(r"<latexit[^>]*>.*?</latexit>", "", text, flags=re.DOTALL)
+        text = re.sub(r't\s+sha1_base64="[^"]*">.*?</latexit>', "", text, flags=re.DOTALL)
         # 0. Corriger les apostrophes/ligatures corrompues par PyMuPDF (\x01 -> ')
         text = text.replace("\x01", "'").replace("ﬁ", "fi").replace("ﬂ", "fl")
 
