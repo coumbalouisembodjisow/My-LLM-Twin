@@ -1,7 +1,7 @@
 import requests
 
 
-def generate(messages, model="qwen2.5:1.5b"):
+def generate(messages, model="qwen2.5:7b"):
     payload = {
         "model": model,
         "messages": messages,

@@ -2,29 +2,7 @@ from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 import hashlib
 
-
-class E5Embeddings(HuggingFaceEmbeddings):
-    """Ajoute les préfixes exigés par le modèle e5."""
-
-    def embed_documents(self, texts):
-        return super().embed_documents([f"passage: {t}" for t in texts])
-
-    def embed_query(self, text):
-        return super().embed_query(f"query: {text}")
-
-
-_embeddings = None
-
-def get_embeddings():
-    """Charge le modèle une seule fois."""
-    global _embeddings
-    if _embeddings is None:
-        _embeddings = E5Embeddings(
-            model_name="intfloat/multilingual-e5-base",
-            model_kwargs={"device": "cpu"},
-            encode_kwargs={"normalize_embeddings": True},
-        )
-    return _embeddings
+from src.embeddings.embedding_model import get_embeddings
 
 
 def initialize_vector_store(collection_name="courses_e5", distance_metric="cosine"):
